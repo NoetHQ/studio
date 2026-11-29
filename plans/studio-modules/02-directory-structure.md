@@ -10,7 +10,7 @@ studio/
 ├── types/                  # type-crafter YAML specs
 ├── src/
 │   ├── lib/
-│   │   ├── assets/         # favicon, for now
+│   │   ├── assets/         # all images: svg, png, jpg…; imported as #assets/…
 │   │   └── client/modules/
 │   │       └── [module-name]/
 │   ├── generated/          # type-crafter output, never hand-edit
@@ -97,6 +97,8 @@ src/routes/
 
 ## Styles
 
-- global tokens on `:root` in `app.css`
+- theme = `app.css` only: primitives (color, font, text, weight, tracking, space, radius, size, shadow, duration) + polymorph theme classes
+- components: `var(--…)` tokens only; no raw px, colors, strokes; no token definitions
+- polymorph components themed via `classes` (`.nav-item`, `.nav-item-active`, `.art`)
 - dark: `@media (prefers-color-scheme: dark)` overrides tokens; CSS only
-- polymorph direct, no wrappers; customise via polymorph CSS vars scoped to module root class
+- illustration geometry (positions, stroke widths, sizes) lives in the SVG asset; colors + fonts from theme

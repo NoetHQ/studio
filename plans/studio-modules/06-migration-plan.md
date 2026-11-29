@@ -1,7 +1,7 @@
 # Phase 6: Migration Plan (Build Order)
 
 - per module: client-module plan → code → tests → `check` `lint` `test` `build` green → 1 commit on `beta`
-- module done: `remote.ts` test (stubbed fetch), store test, 1 component test
+- module done: `remote.ts` test (stubbed fetch), store test, 1 component test; tests in `tests/` only, never `src/`
 - rollback: revert module commit; `release` only from green `beta`
 
 ## Step 0: Foundation

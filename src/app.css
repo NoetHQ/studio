@@ -1,20 +1,189 @@
 :root {
-	--studio-accent: #4f46e5;
-	--studio-accent-hover: #4338ca;
-	--studio-text: #111827;
-	--studio-surface: #ffffff;
+  --color-ground: #f1efea;
+  --color-sheet: #ffffff;
+  --color-ink: #14161c;
+  --color-text: #22252d;
+  --color-muted: #646b78;
+  --color-faint: #8a909b;
+  --color-rule: #e8e5df;
+  --color-accent: #b4441c;
 
-	--button-color: var(--studio-accent);
-	--button-hover-color: var(--studio-accent-hover);
-	--button-text-color: #ffffff;
-	--button-border: none;
-	--button-border-radius: 8px;
-	--button-padding: 10px 20px;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-marker: 'Permanent Marker', var(--font-body);
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.02em;
+
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --size-icon: 16px;
+  --size-brand-mark: 6px;
+  --size-sidebar: 224px;
+  --size-art: 720px;
+  --ratio-art: 0.59375;
+
+  --shadow-raised: 0 0 0 1px rgba(20, 22, 28, 0.07), 0 1px 2px rgba(20, 22, 28, 0.06);
+  --shadow-drop: drop-shadow(0 2px 3px rgba(20, 22, 28, 0.12));
+
+  --duration-drip: 2.8s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #121418;
+    --color-sheet: #1b1e24;
+    --color-ink: #f3f1ed;
+    --color-text: #d8d5cf;
+    --color-muted: #9ca1ab;
+    --color-faint: #7d828c;
+    --color-rule: #2d3038;
+    --color-accent: #e2805a;
+    --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-drop: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+    color-scheme: dark;
+  }
 }
 
 body {
-	margin: 0;
-	font-family: system-ui, sans-serif;
-	color: var(--studio-text);
-	background: var(--studio-surface);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-ground);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+.nav-item {
+  --list-item-hover-background-color: var(--color-sheet);
+  --list-item-border: none;
+  --list-item-border-radius: var(--radius-md);
+  --list-item-padding: 0 var(--space-sm);
+  --list-item-margin: 0;
+  --list-item-center-text-color: var(--color-text);
+  --list-item-center-text-font-family: var(--font-body);
+  --list-item-center-text-font-size: var(--text-sm);
+  --list-item-center-text-font-weight: var(--weight-regular);
+  --list-item-center-text-padding: var(--space-sm) 0;
+  --icon-svg-color: var(--color-faint);
+  --icon-width: var(--size-icon);
+  --icon-height: var(--size-icon);
+  --icon-padding: 0;
+  --icon-container-padding: var(--space-sm) var(--space-sm) 0 0;
+}
+
+.nav-item-active {
+  --list-item-background-color: var(--color-sheet);
+  --list-item-box-shadow: var(--shadow-raised);
+  --list-item-center-text-color: var(--color-ink);
+  --list-item-center-text-font-weight: var(--weight-semibold);
+  --icon-svg-color: var(--color-ink);
+}
+
+.art {
+  container-type: inline-size;
+  --icon-width: 100%;
+  --icon-height: calc(100cqw * var(--ratio-art));
+  --icon-padding: 0;
+  --icon-container-padding: 0;
+}
+
+.art .mortar,
+.art .poster {
+  stroke: var(--color-rule);
+}
+
+.art .poster {
+  fill: var(--color-sheet);
+  filter: var(--shadow-drop);
+}
+
+.art .tape {
+  fill: var(--color-faint);
+}
+
+.art .masthead,
+.art .tag {
+  fill: var(--color-ink);
+}
+
+.art .headline {
+  fill: var(--color-muted);
+}
+
+.art .type {
+  fill: var(--color-rule);
+}
+
+.art .photo {
+  fill: var(--color-ground);
+}
+
+.art .rule,
+.art .tag-stroke,
+.art .soon {
+  stroke: var(--color-ink);
+}
+
+.art .masthead {
+  font-family: var(--font-display);
+}
+
+.art .tag,
+.art .soon,
+.art .overspray {
+  font-family: var(--font-marker);
+}
+
+.art .soon,
+.art .overspray,
+.art .drip,
+.art .speckle {
+  fill: var(--color-accent);
+}
+
+.art .overspray {
+  stroke: var(--color-accent);
+}
+
+.art .drip {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art .drip {
+    animation: drip var(--duration-drip) ease-in var(--delay) infinite alternate;
+  }
+}
+
+@keyframes drip {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
