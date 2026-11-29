@@ -1,0 +1,20 @@
+:root {
+	--studio-accent: #4f46e5;
+	--studio-accent-hover: #4338ca;
+	--studio-text: #111827;
+	--studio-surface: #ffffff;
+
+	--button-color: var(--studio-accent);
+	--button-hover-color: var(--studio-accent-hover);
+	--button-text-color: #ffffff;
+	--button-border: none;
+	--button-border-radius: 8px;
+	--button-padding: 10px 20px;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+	color: var(--studio-text);
+	background: var(--studio-surface);
+}
