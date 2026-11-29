@@ -1,0 +1,33 @@
+Common:
+  ApiErrorType:
+    type: object
+    required:
+      - code
+      - message
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+      details:
+        type: unknown
+
+  PageInfoType:
+    type: object
+    required:
+      - hasMore
+    properties:
+      nextCursor:
+        type: string
+      hasMore:
+        type: boolean
+
+  SourceCategoryType:
+    type: string
+    enum:
+      - rss
+      - website
+      - x
+      - youtube
+      - newsletter
+      - podcast

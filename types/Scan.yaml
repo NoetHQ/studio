@@ -1,0 +1,471 @@
+Scan:
+  ScanTriggerType:
+    type: string
+    enum:
+      - scheduled
+      - manual
+      - retry
+
+  ScanFilterType:
+    type: string
+    enum:
+      - all
+      - scheduled
+      - manual
+      - problems
+      - running
+
+  ScanListQueryType:
+    type: object
+    required:
+      - filter
+    properties:
+      filter:
+        $ref: './types/Scan.yaml#/Scan/ScanFilterType'
+      from:
+        type: string
+        format: date-time
+        description: 'Scans started at or after this time'
+      to:
+        type: string
+        format: date-time
+        description: 'Scans started before this time (exclusive)'
+      cursor:
+        type: string
+      limit:
+        type: integer
+
+  ScanStatusType:
+    type: string
+    enum:
+      - queued
+      - running
+      - succeeded
+      - incomplete
+      - failed
+
+  ScanSourceStatusType:
+    type: string
+    enum:
+      - queued
+      - running
+      - new-items
+      - nothing-new
+      - failed
+
+  ScanStepNameType:
+    type: string
+    enum:
+      - fetch
+      - discover
+      - extract
+      - capture
+
+  ScanStepStatusType:
+    type: string
+    enum:
+      - waiting
+      - running
+      - done
+      - failed
+
+  ScanSourceType:
+    type: object
+    required:
+      - id
+      - name
+      - category
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      category:
+        $ref: './types/Common.yaml#/Common/SourceCategoryType'
+
+  ScanErrorType:
+    type: object
+    required:
+      - message
+    properties:
+      message:
+        type: string
+      httpStatus:
+        type: integer
+      attempts:
+        type: integer
+      nextAttemptAt:
+        type: string
+        format: date-time
+
+  ScanType:
+    type: object
+    required:
+      - id
+      - trigger
+      - status
+      - startedAt
+      - sourceCount
+      - newItemCount
+      - skippedCount
+      - failedCount
+    properties:
+      id:
+        type: string
+      trigger:
+        $ref: './types/Scan.yaml#/Scan/ScanTriggerType'
+      status:
+        $ref: './types/Scan.yaml#/Scan/ScanStatusType'
+      scheduleId:
+        type: string
+      scheduleName:
+        type: string
+      startedBy:
+        type: string
+      startedAt:
+        type: string
+        format: date-time
+      finishedAt:
+        type: string
+        format: date-time
+      durationMs:
+        type: integer
+      sourceCount:
+        type: integer
+      newItemCount:
+        type: integer
+      skippedCount:
+        type: integer
+      failedCount:
+        type: integer
+
+  ScanCountsType:
+    type: object
+    required:
+      - all
+      - scheduled
+      - manual
+      - withProblems
+      - running
+    properties:
+      all:
+        type: integer
+      scheduled:
+        type: integer
+      manual:
+        type: integer
+      withProblems:
+        type: integer
+      running:
+        type: integer
+
+  ScanListResponseType:
+    type: object
+    required:
+      - items
+      - counts
+      - page
+    properties:
+      items:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanType'
+      counts:
+        $ref: './types/Scan.yaml#/Scan/ScanCountsType'
+      page:
+        $ref: './types/Common.yaml#/Common/PageInfoType'
+
+  ScanSourceRunType:
+    type: object
+    required:
+      - source
+      - status
+      - newItemCount
+    properties:
+      source:
+        $ref: './types/Scan.yaml#/Scan/ScanSourceType'
+      status:
+        $ref: './types/Scan.yaml#/Scan/ScanSourceStatusType'
+      newItemCount:
+        type: integer
+      startedAt:
+        type: string
+        format: date-time
+      finishedAt:
+        type: string
+        format: date-time
+      error:
+        $ref: './types/Scan.yaml#/Scan/ScanErrorType'
+
+  ScanCategoryCountType:
+    type: object
+    required:
+      - category
+      - sourceCount
+      - newItemCount
+    properties:
+      category:
+        $ref: './types/Common.yaml#/Common/SourceCategoryType'
+      sourceCount:
+        type: integer
+      newItemCount:
+        type: integer
+
+  ScanDetailType:
+    type: object
+    required:
+      - scan
+      - sources
+      - categories
+    properties:
+      scan:
+        $ref: './types/Scan.yaml#/Scan/ScanType'
+      sources:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanSourceRunType'
+      categories:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanCategoryCountType'
+
+  ScanResultItemType:
+    type: object
+    required:
+      - id
+      - title
+      - collectedAt
+      - wordCount
+    properties:
+      id:
+        type: string
+      title:
+        type: string
+      summary:
+        type: string
+      publishedAt:
+        type: string
+        format: date-time
+      collectedAt:
+        type: string
+        format: date-time
+      wordCount:
+        type: integer
+      storyId:
+        type: string
+      storyTitle:
+        type: string
+
+  ScanSourceResultType:
+    type: object
+    required:
+      - run
+      - items
+      - moreCount
+    properties:
+      run:
+        $ref: './types/Scan.yaml#/Scan/ScanSourceRunType'
+      items:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanResultItemType'
+      moreCount:
+        type: integer
+
+  ScanResultsResponseType:
+    type: object
+    required:
+      - scan
+      - sources
+    properties:
+      scan:
+        $ref: './types/Scan.yaml#/Scan/ScanType'
+      sources:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanSourceResultType'
+
+  StartScanRequestType:
+    type: object
+    properties:
+      sourceIds:
+        type: array
+        items:
+          type: string
+
+  ScanStepType:
+    type: object
+    required:
+      - name
+      - status
+    properties:
+      name:
+        $ref: './types/Scan.yaml#/Scan/ScanStepNameType'
+      status:
+        $ref: './types/Scan.yaml#/Scan/ScanStepStatusType'
+      detail:
+        type: string
+      done:
+        type: integer
+      total:
+        type: integer
+
+  ScanProgressType:
+    type: object
+    required:
+      - scanId
+      - source
+      - status
+      - steps
+    properties:
+      scanId:
+        type: string
+      source:
+        $ref: './types/Scan.yaml#/Scan/ScanSourceType'
+      status:
+        $ref: './types/Scan.yaml#/Scan/ScanSourceStatusType'
+      steps:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScanStepType'
+
+  ScheduleRepeatType:
+    type: string
+    enum:
+      - hourly
+      - every-n-hours
+      - daily
+      - weekly
+      - on-arrival
+      - manual
+
+  WeekdayType:
+    type: string
+    enum:
+      - monday
+      - tuesday
+      - wednesday
+      - thursday
+      - friday
+      - saturday
+      - sunday
+
+  RetryPolicyType:
+    type: string
+    enum:
+      - off
+      - once
+      - default
+
+  ActiveHoursType:
+    type: object
+    required:
+      - from
+      - to
+    properties:
+      from:
+        type: string
+      to:
+        type: string
+
+  ScheduleType:
+    type: object
+    required:
+      - id
+      - name
+      - repeat
+      - sourceCount
+      - retry
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      repeat:
+        $ref: './types/Scan.yaml#/Scan/ScheduleRepeatType'
+      everyHours:
+        type: integer
+      minute:
+        type: integer
+      time:
+        type: string
+      weekday:
+        $ref: './types/Scan.yaml#/Scan/WeekdayType'
+      activeHours:
+        $ref: './types/Scan.yaml#/Scan/ActiveHoursType'
+      retry:
+        $ref: './types/Scan.yaml#/Scan/RetryPolicyType'
+      sourceCount:
+        type: integer
+      coverage:
+        type: string
+      nextRunAt:
+        type: string
+        format: date-time
+
+  ScheduleListResponseType:
+    type: object
+    required:
+      - items
+      - scheduledSourceCount
+      - manualSourceCount
+    properties:
+      items:
+        type: array
+        items:
+          $ref: './types/Scan.yaml#/Scan/ScheduleType'
+      scheduledSourceCount:
+        type: integer
+      manualSourceCount:
+        type: integer
+
+  ScheduleRequestType:
+    type: object
+    required:
+      - name
+      - repeat
+      - retry
+      - sourceIds
+    properties:
+      name:
+        type: string
+      repeat:
+        $ref: './types/Scan.yaml#/Scan/ScheduleRepeatType'
+      everyHours:
+        type: integer
+      minute:
+        type: integer
+      time:
+        type: string
+      weekday:
+        $ref: './types/Scan.yaml#/Scan/WeekdayType'
+      activeHours:
+        $ref: './types/Scan.yaml#/Scan/ActiveHoursType'
+      retry:
+        $ref: './types/Scan.yaml#/Scan/RetryPolicyType'
+      sourceIds:
+        type: array
+        items:
+          type: string
+
+  ScanRulesType:
+    type: object
+    required:
+      - retryCount
+      - retryIntervalMinutes
+      - concurrency
+      - failingAfterHours
+      - paused
+    properties:
+      retryCount:
+        type: integer
+      retryIntervalMinutes:
+        type: integer
+      quietHours:
+        $ref: './types/Scan.yaml#/Scan/ActiveHoursType'
+      concurrency:
+        type: integer
+      failingAfterHours:
+        type: integer
+      paused:
+        type: boolean
