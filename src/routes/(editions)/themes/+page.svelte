@@ -1,1 +1,5 @@
-<h1>Paper themes</h1>
+<script lang="ts">
+  import { ComingSoon } from '#modules/app-shell';
+</script>
+
+<ComingSoon title="Paper themes" />

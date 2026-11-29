@@ -1,1 +1,5 @@
-<h1>Page layouts</h1>
+<script lang="ts">
+  import { ComingSoon } from '#modules/app-shell';
+</script>
+
+<ComingSoon title="Page layouts" />
