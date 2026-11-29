@@ -19,7 +19,8 @@
     "format": "prettier --write .",
     "test:unit": "vitest",
     "test": "npm run test:unit -- --run",
-    "deploy": "bun scripts/deploy.ts"
+    "deploy": "bun scripts/deploy.ts",
+    "gen:types": "type-crafter generate typescript-with-decoders ./types/types.yaml ./src/generated SingleFile SingleFile"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

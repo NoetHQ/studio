@@ -25,13 +25,34 @@
 | `source-detail`  | A5                 | config, ranking weight link, remove                       | `/sources/{id}`, `DELETE /sources/{id}`                                    |
 | `source-import`  | A16, A3, A17       | CSV upload, row review + fix, options, summary, downloads | `POST /imports`, `/imports/{id}/rows`, `POST /imports/{id}/commit`         |
 | `devices`        | A15                | phones, health, paused accounts, check, move accounts     | `/devices`, `POST /devices/{id}/check`, `POST /devices/{id}/move-accounts` |
-| `scan-history`   | A6                 | runs list, filters, detail, problems, retry, scan all     | `/scans`, `/scans/{id}`, `POST /scans`, `POST /scans/{id}/retry`           |
-| `scan-progress`  | A5 panel           | live steps, start / stop one source                       | SSE `/scans/{id}/events`, `POST /scans`, `POST /scans/{id}/stop`           |
-| `scan-results`   | A7                 | results by source, run timeline                           | `/scans/{id}/results`                                                      |
-| `scan-schedules` | A10                | schedules, global rules, editor, pause all                | `/schedules`, `/schedules/{id}`, `/scan-rules`                             |
+| `scan-history`   | A6                 | runs list, filters, detail, problems, retry, scan all     | scanner contract (below)                                                   |
+| `scan-progress`  | A5 panel           | live steps, start / stop one source                       | scanner contract (below)                                                   |
+| `scan-results`   | A7                 | results by source, run timeline                           | scanner contract (below)                                                   |
+| `scan-schedules` | A10                | schedules, global rules, editor, pause all                | scanner contract (below)                                                   |
 | `item-list`      | A9, A5 recent      | list, time + facet filters, preview tabs                  | `/items`, `/items/{id}`                                                    |
 | `item-content`   | A8, A7 preview, B5 | extracted text, screenshot, raw HTML, highlights, rescan  | `/items/{id}/content`, `POST /items/{id}/rescan`                           |
 | `registry`       | new                | history of authors + sources used                         | `/registry/authors`, `/registry/sources`, `/registry/{kind}/{id}/history`  |
+
+Scanner contract (types in `types/Scan.yaml`, provisional):
+
+- `from` inclusive, `to` exclusive, on `startedAt`; `counts` respect the range; new range resets the cursor
+
+| Endpoint                  | Request                                       | Response                     |
+| ------------------------- | --------------------------------------------- | ---------------------------- |
+| `GET /scans`              | query `ScanListQueryType`                     | `ScanListResponseType`       |
+| `GET /scans/{id}`         | –                                             | `ScanDetailType`             |
+| `GET /scans/{id}/results` | –                                             | `ScanResultsResponseType`    |
+| `POST /scans`             | `StartScanRequestType` (no `sourceIds` = all) | `ScanType`                   |
+| `POST /scans/{id}/stop`   | –                                             | `ScanType`                   |
+| `POST /scans/{id}/retry`  | –                                             | `ScanType`                   |
+| SSE `/scans/{id}/events`  | –                                             | `ScanProgressType` per event |
+| `GET /schedules`          | –                                             | `ScheduleListResponseType`   |
+| `POST /schedules`         | `ScheduleRequestType`                         | `ScheduleType`               |
+| `PUT /schedules/{id}`     | `ScheduleRequestType`                         | `ScheduleType`               |
+| `DELETE /schedules/{id}`  | –                                             | `ScheduleType`               |
+| `GET /scan-rules`         | –                                             | `ScanRulesType`              |
+| `PUT /scan-rules`         | `ScanRulesType`                               | `ScanRulesType`              |
+| any failure               | –                                             | `ApiErrorType`               |
 
 Routes compose:
 
