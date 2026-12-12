@@ -51,6 +51,17 @@ PUBLIC_API_BASE_URL=
 
 Checks: `pnpm check`, `pnpm lint`, `pnpm test`, `pnpm build`.
 
+## Deploy
+
+Push to `beta` or `release` runs `pnpm deploy` (`scripts/deploy.ts`):
+
+- `beta`: version bump from commits, changelog in `changelogs/`
+- build with assets at `<appEndpoint>/<version>`, then lint, check, test
+- `build/` to `s3://<bucket>/<version>/`, `index.html` to bucket root
+- CloudFront invalidation of `/index.html`, tag `<branch>/<version>`
+
+Config: `scripts/cloud-config.ts`, `configs/<branch>.json`, `publish-env` AWS secrets.
+
 ## Workflow
 
 - Branches: `beta`, `release`
