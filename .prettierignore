@@ -7,3 +7,5 @@ bun.lockb
 /static/
 
 /src/generated/
+
+/changelogs/
