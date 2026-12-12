@@ -51,6 +51,15 @@ PUBLIC_API_BASE_URL=
 
 Checks: `pnpm check`, `pnpm lint`, `pnpm test`, `pnpm build`.
 
+## Deploy
+
+- Vercel: Git integration, push to `release` deploys; `vercel.json` sets output and SPA fallback
+- PRs to `release`: `check`, `lint`, `test`, `build` in `.github/workflows/checks.yml`
+- AWS (manual): Actions → Deploy to AWS → Run workflow on `release` or `beta`
+  - `beta`: version bump from commits, changelog in `changelogs/`
+  - `build/` to `s3://<bucket>/<version>/`, `index.html` to root, CloudFront invalidation
+  - config: `scripts/cloud-config.ts`, `configs/<branch>.json`, `publish-env` AWS secrets
+
 ## Workflow
 
 - Branches: `beta`, `release`
