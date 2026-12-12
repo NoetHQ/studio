@@ -3,6 +3,8 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+type AssetUrlType = '' | `http://${string}` | `https://${string}`;
+
 export default defineConfig({
   plugins: [
     sveltekit({
@@ -11,7 +13,10 @@ export default defineConfig({
           filename.split(/[/\\]/).includes('node_modules') ? undefined : true
       },
 
-      adapter: adapter({ fallback: 'index.html' })
+      adapter: adapter({ fallback: 'index.html' }),
+
+      // Set by scripts/deploy.ts: assets load from the versioned S3 folder.
+      paths: { assets: (process.env.ASSET_URL ?? '') as AssetUrlType }
     })
   ],
   test: {

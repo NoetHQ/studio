@@ -51,6 +51,25 @@ PUBLIC_API_BASE_URL=
 
 Checks: `pnpm check`, `pnpm lint`, `pnpm test`, `pnpm build`.
 
+## Deploy
+
+Pushes to `beta` and `release` run `.github/workflows/deploy.yml`, which runs `pnpm deploy` (`scripts/deploy.ts`, on Bun):
+
+1. Detect branch: `beta`, `release`, anything else is `dev` (no deploy)
+2. On `beta`, bump the version from Conventional Commits since the last tag and write `changelogs/YYYY-MM.md`
+3. Write `.env.<branch>` from `configs/<branch>.json`, build with assets served from `<appEndpoint>/<version>`
+4. Lint, type check, test (test failures warn, they do not block)
+5. Sync `build/` to `s3://<bucket>/<version>/` with a one-year cache, copy `index.html` to the bucket root uncached
+6. Invalidate `/index.html` in CloudFront, tag `<branch>/<version>`
+7. On `beta`, commit the version bump and changelog, then push the commit and tags
+
+Setup:
+
+- `scripts/cloud-config.ts`: bucket and CloudFront distribution per branch
+- `configs/beta.json`, `configs/release.json`: `appEndpoint` (the domain) and `apiBaseUrl`
+- GitHub environment `publish-env` with secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+- CloudFront: default root object `index.html`, and 403/404 errors served as `/index.html` with 200 for SPA routes
+
 ## Workflow
 
 - Branches: `beta`, `release`
