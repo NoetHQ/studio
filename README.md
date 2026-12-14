@@ -43,11 +43,14 @@ pnpm install
 pnpm dev
 ```
 
-`.env`:
+`.env` (see `.env.example`, declared in `src/env.ts`):
 
 ```sh
-PUBLIC_API_BASE_URL=
+PUBLIC_API_BASE_URL=https://api-beta.noethq.com
+PUBLIC_USE_MOCKS=true
 ```
+
+- `PUBLIC_USE_MOCKS=true`: MSW answers API calls in the browser from `mocks/`; Vercel builds with it on
 
 Checks: `pnpm check`, `pnpm lint`, `pnpm test`, `pnpm build`.
 

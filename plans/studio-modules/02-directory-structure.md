@@ -8,6 +8,7 @@
 ```text
 studio/
 ├── types/                  # type-crafter YAML specs
+├── mocks/                  # MSW handlers + fixtures, #mocks
 ├── src/
 │   ├── lib/
 │   │   ├── assets/         # all images: svg, png, jpg…; imported as #assets/…
@@ -17,6 +18,8 @@ studio/
 │   ├── routes/
 │   ├── app.html
 │   ├── app.css
+│   ├── env.ts              # defineEnvVars → $app/env/public
+│   ├── hooks.client.ts     # init: start mocks when PUBLIC_USE_MOCKS
 │   └── app.d.ts
 ├── static/
 ├── tests/

@@ -1,0 +1,160 @@
+<script lang="ts">
+  import { afterNavigate, goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
+  import { page } from '$app/state';
+  import { Banner, Button } from 'polymorph-ui-components';
+  import { PAGE_SIZE, filtersQuery, isFiltered, readFilters } from '../helpers';
+  import { fetchSources, refetchSources, toggleSource } from '../remote';
+  import { setToggleError, sourcesStore } from '../store.svelte';
+  import type { SourceFiltersType, SourceListPageProps } from '../types';
+  import SourceFilters from './SourceFilters.svelte';
+  import SourceHealthSummary from './SourceHealthSummary.svelte';
+  import SourcesEmpty from './SourcesEmpty.svelte';
+  import SourcesHeader from './SourcesHeader.svelte';
+  import SourceTable from './SourceTable.svelte';
+
+  let { onadd, onimport, onopen, ondevices, onscans }: SourceListPageProps = $props();
+
+  let filters = $derived(readFilters(page.url.searchParams));
+  let counts = $derived(sourcesStore.counts);
+  let firstShown = $derived(sourcesStore.pageIndex * PAGE_SIZE + 1);
+  let lastShown = $derived(sourcesStore.pageIndex * PAGE_SIZE + sourcesStore.data.length);
+
+  afterNavigate(() => {
+    void fetchSources(filters, 0);
+  });
+
+  function updateFilters(change: Partial<SourceFiltersType>): void {
+    const query = filtersQuery(page.url.search, { ...filters, ...change });
+    const target = query ? resolve(`/(curator)/sources?${query}`) : resolve('/(curator)/sources');
+    void goto(target, { replace: true, reset: false });
+  }
+
+  function clearFilters(): void {
+    updateFilters({ category: null, health: 'all', search: '' });
+  }
+</script>
+
+<svelte:head>
+  <title>Sources · Studio</title>
+</svelte:head>
+
+{#if sourcesStore.isLoaded && counts?.all === 0}
+  <SourcesEmpty {onadd} {onimport} />
+{:else}
+  <section class="sources">
+    <SourcesHeader onadd={() => onadd(filters.category)} {onimport}>
+      {#snippet summary()}
+        {#if counts}
+          <SourceHealthSummary {counts} {onscans} />
+        {/if}
+      {/snippet}
+    </SourcesHeader>
+
+    <nav class="tabs" aria-label="Sources sections">
+      <span class="tab-current" aria-current="page">
+        Sources
+        {#if counts}<span class="count">{counts.all}</span>{/if}
+      </span>
+      <Button text="Collection devices" classes="tab" onclick={ondevices} />
+    </nav>
+
+    <SourceFilters {filters} {counts} onchange={updateFilters} />
+
+    {#if sourcesStore.loadError}
+      <div role="alert">
+        <Banner text="Couldn't load sources: {sourcesStore.loadError}" classes="banner-error">
+          {#snippet rightContent()}
+            <Button
+              text="Try again"
+              classes="button-secondary"
+              onclick={() => void refetchSources()}
+            />
+          {/snippet}
+        </Banner>
+      </div>
+    {/if}
+    {#if sourcesStore.toggleError}
+      <div role="alert">
+        <Banner
+          text="Couldn't change the source: {sourcesStore.toggleError}"
+          classes="banner-error"
+          dismissible
+          ondismiss={() => setToggleError(null)}
+        />
+      </div>
+    {/if}
+
+    <SourceTable
+      sources={sourcesStore.data}
+      isLoaded={sourcesStore.isLoaded}
+      isLoading={sourcesStore.showLoader}
+      isFiltered={isFiltered(filters)}
+      {onopen}
+      ontoggle={(sourceId: string, enabled: boolean) => void toggleSource(sourceId, enabled)}
+      onclear={clearFilters}
+    />
+
+    {#if sourcesStore.data.length > 0 && counts}
+      <footer class="pager">
+        <span>Showing {firstShown} to {lastShown} of {counts.matching} sources</span>
+        <div class="pager-actions">
+          <Button
+            text="Previous"
+            classes="button-secondary"
+            disabled={sourcesStore.pageIndex === 0 || sourcesStore.showLoader}
+            onclick={() => void fetchSources(filters, sourcesStore.pageIndex - 1)}
+          />
+          <Button
+            text="Next"
+            classes="button-secondary"
+            disabled={!sourcesStore.hasMore || sourcesStore.showLoader}
+            onclick={() => void fetchSources(filters, sourcesStore.pageIndex + 1)}
+          />
+        </div>
+      </footer>
+    {/if}
+  </section>
+{/if}
+
+<style>
+  .sources {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 0 var(--space-xl);
+    border-bottom: var(--border-rule);
+  }
+
+  .tab-current {
+    padding: var(--space-sm) 0 var(--space-md);
+    box-shadow: var(--shadow-tab);
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+  }
+
+  .count {
+    margin-left: var(--space-xs);
+    color: var(--color-faint);
+    font-weight: var(--weight-regular);
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-xl);
+    color: var(--color-muted);
+  }
+
+  .pager-actions {
+    display: flex;
+    gap: var(--space-sm);
+  }
+</style>

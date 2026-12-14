@@ -1,0 +1,154 @@
+Source:
+  SourceHealthType:
+    type: string
+    enum:
+      - healthy
+      - degraded
+      - failing
+      - disabled
+
+  SourceHealthFilterType:
+    type: string
+    enum:
+      - all
+      - healthy
+      - degraded
+      - failing
+      - disabled
+
+  SourceSortType:
+    type: string
+    enum:
+      - lastScan
+      - name
+      - health
+
+  SourceScheduleRefType:
+    type: object
+    required:
+      - id
+      - name
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+
+  SourceType:
+    type: object
+    required:
+      - id
+      - name
+      - address
+      - category
+      - health
+      - isScanning
+      - enabled
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      address:
+        type: string
+        description: 'Feed URL, site, handle or inbox address, as shown under the name'
+      description:
+        type: string
+      category:
+        $ref: './types/Common.yaml#/Common/SourceCategoryType'
+      health:
+        $ref: './types/Source.yaml#/Source/SourceHealthType'
+      isScanning:
+        type: boolean
+      enabled:
+        type: boolean
+      schedule:
+        $ref: './types/Source.yaml#/Source/SourceScheduleRefType'
+      lastScanAt:
+        type: string
+        format: date-time
+
+  SourceListQueryType:
+    type: object
+    required:
+      - health
+      - sort
+    properties:
+      category:
+        $ref: './types/Common.yaml#/Common/SourceCategoryType'
+      health:
+        $ref: './types/Source.yaml#/Source/SourceHealthFilterType'
+      sort:
+        $ref: './types/Source.yaml#/Source/SourceSortType'
+      search:
+        type: string
+      cursor:
+        type: string
+      limit:
+        type: integer
+
+  SourceCountsType:
+    type: object
+    required:
+      - all
+      - rss
+      - website
+      - x
+      - youtube
+      - newsletter
+      - podcast
+      - healthy
+      - degraded
+      - failing
+      - disabled
+      - matching
+    properties:
+      all:
+        type: integer
+      rss:
+        type: integer
+      website:
+        type: integer
+      x:
+        type: integer
+      youtube:
+        type: integer
+      newsletter:
+        type: integer
+      podcast:
+        type: integer
+      healthy:
+        type: integer
+      degraded:
+        type: integer
+      failing:
+        type: integer
+      disabled:
+        type: integer
+      matching:
+        type: integer
+        description: 'Sources matching the current category, health and search'
+
+  SourceListResponseType:
+    type: object
+    required:
+      - items
+      - counts
+      - page
+    properties:
+      items:
+        type: array
+        items:
+          $ref: './types/Source.yaml#/Source/SourceType'
+      counts:
+        $ref: './types/Source.yaml#/Source/SourceCountsType'
+      page:
+        $ref: './types/Common.yaml#/Common/PageInfoType'
+
+  SetSourceEnabledRequestType:
+    type: object
+    required:
+      - enabled
+    properties:
+      enabled:
+        type: boolean
