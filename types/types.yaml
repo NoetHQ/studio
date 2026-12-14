@@ -7,3 +7,5 @@ groupedTypes:
     $ref: './types/Common.yaml#/Common'
   Scan:
     $ref: './types/Scan.yaml#/Scan'
+  Source:
+    $ref: './types/Source.yaml#/Source'

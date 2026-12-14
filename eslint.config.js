@@ -19,8 +19,12 @@ const moduleFiles = new Set(['index.ts', 'remote.ts', 'store.svelte.ts', 'types.
 /** @param {string} file */
 function namingProblem(file) {
   const parts = path.relative(import.meta.dirname, file).split(path.sep);
-  if (parts[0] !== 'src') return null;
-  if (testFile.test(parts.at(-1) ?? '')) return 'tests go in tests/, never in src/';
+  if (parts[0] !== 'src') {
+    return null;
+  }
+  if (testFile.test(parts.at(-1) ?? '')) {
+    return 'tests go in tests/, never in src/';
+  }
 
   if (parts[1] === 'routes') {
     for (const dir of parts.slice(2, -1)) {
@@ -34,8 +38,12 @@ function namingProblem(file) {
 
   if (parts[1] === 'lib' && parts[2] === 'client' && parts[3] === 'modules') {
     const [moduleName, ...rest] = parts.slice(4);
-    if (rest.length === 0) return 'code goes inside a module folder';
-    if (!kebab.test(moduleName)) return `module folder "${moduleName}": kebab-case`;
+    if (rest.length === 0) {
+      return 'code goes inside a module folder';
+    }
+    if (!kebab.test(moduleName)) {
+      return `module folder "${moduleName}": kebab-case`;
+    }
     const [first, second] = rest;
     if (rest.length === 1) {
       return moduleFiles.has(first)
@@ -50,7 +58,9 @@ function namingProblem(file) {
     return `"${rest.join('/')}": a module holds only its files and ui/`;
   }
 
-  if (parts[1] === 'lib') return 'code goes in src/lib/client/modules/<module>/';
+  if (parts[1] === 'lib') {
+    return 'code goes in src/lib/client/modules/<module>/';
+  }
   return null;
 }
 
@@ -61,7 +71,9 @@ const naming = {
     return {
       Program(node) {
         const problem = namingProblem(context.filename);
-        if (problem) context.report({ node, message: problem });
+        if (problem) {
+          context.report({ node, message: problem });
+        }
       }
     };
   }
@@ -106,6 +118,8 @@ const imagesFromAssets = {
 
 const imageLiteral = new RegExp(`\\.(?:${imageExtensions})$`, 'i');
 
+const noEffect = '$effect is banned: use $derived, event handlers, afterNavigate or onMount';
+
 /**
  * @param {object[]} patterns
  * @returns {import('eslint').Linter.RulesRecord}
@@ -119,7 +133,7 @@ const restrictImports = (patterns) => ({
 
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
-  { ignores: ['src/generated/**'] },
+  { ignores: ['src/generated/**', 'static/mockServiceWorker.js'] },
   js.configs.recommended,
   ts.configs.recommendedTypeChecked,
   svelte.configs.recommended,
@@ -131,7 +145,8 @@ export default defineConfig(
       globals: { ...globals.browser, ...globals.node }
     },
     rules: {
-      'no-undef': 'off'
+      'no-undef': 'off',
+      curly: ['error', 'all']
     }
   },
   {
@@ -164,7 +179,9 @@ export default defineConfig(
           selector: `Literal[value=${imageLiteral}]:not(ImportDeclaration > Literal)`,
           message: assetsOnly
         },
-        { selector: `SvelteLiteral[value=${imageLiteral}]`, message: assetsOnly }
+        { selector: `SvelteLiteral[value=${imageLiteral}]`, message: assetsOnly },
+        { selector: "CallExpression[callee.name='$effect']", message: noEffect },
+        { selector: "CallExpression[callee.object.name='$effect']", message: noEffect }
       ],
       ...restrictImports([noRelativeIntoModules])
     }

@@ -37,7 +37,8 @@ packages        → svelte, polymorph, typesafe-api-call, type-decoder
 
 ## Svelte 5 only
 
-- `$props`, `$state`, `$derived`, `$effect`, snippets + `{@render}`, callback props, `onclick`
+- `$props`, `$state`, `$derived`, snippets + `{@render}`, callback props, `onclick`
+- `$effect` banned (lint): `$derived`, event handlers, `afterNavigate`, `onMount` / `onDestroy`
 - `$app/state`, not `$app/stores`
 - no `<slot>`, `on:`, `createEventDispatcher`, `svelte/store`
 
@@ -51,7 +52,7 @@ packages        → svelte, polymorph, typesafe-api-call, type-decoder
 ## Remote (`remote.ts`)
 
 ```typescript
-import { PUBLIC_API_BASE_URL } from '$env/static/public';
+import { PUBLIC_API_BASE_URL } from '$app/env/public';
 import { APICaller, APISuccess } from 'typesafe-api-call';
 import { decodeApiErrorType, decodeSourceListResponseType } from '#generated';
 import { setError, setSources } from './store.svelte';
@@ -69,7 +70,8 @@ export async function fetchSources(cursor: string | null): Promise<void> {
 }
 ```
 
-- one `PUBLIC_API_BASE_URL` for all modules, baked at build
+- one `PUBLIC_API_BASE_URL` for all modules, baked at build (`src/env.ts`, `$app/env/public`)
+- mocks: MSW in `mocks/`, matched on `PUBLIC_API_BASE_URL` only; `remote.ts` unchanged
 - auth header + 401 via `auth` hooks; remote never touches token
 
 ## Store (`store.svelte.ts`)

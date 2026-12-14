@@ -9,7 +9,9 @@ const _exec = promisify(exec);
 const LOG_FORMAT = '--pretty=format:"%H|%s|%an|%ai"';
 
 function parseLog(gitLog: string): CommitInfoType[] {
-  if (!gitLog.trim()) return [];
+  if (!gitLog.trim()) {
+    return [];
+  }
   return gitLog
     .trim()
     .split('\n')

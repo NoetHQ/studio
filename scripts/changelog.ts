@@ -69,7 +69,9 @@ function generateChangelogContent(commits: readonly CommitInfoType[], newVersion
   content += `## Changes\n\n`;
   for (const [type, title] of Object.entries(COMMIT_TYPE_MAP)) {
     const list = grouped.get(type);
-    if (list?.length) content += formatSection(title, list);
+    if (list?.length) {
+      content += formatSection(title, list);
+    }
   }
   for (const [type, list] of grouped) {
     if (!(type in COMMIT_TYPE_MAP)) {

@@ -53,9 +53,13 @@ export function readEnvFile(filePath: string): Record<string, string> {
     const env: Record<string, string> = {};
     for (const line of fs.readFileSync(filePath, 'utf-8').split('\n')) {
       const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
+      if (!trimmed || trimmed.startsWith('#')) {
+        continue;
+      }
       const [key, ...valueParts] = trimmed.split('=');
-      if (key && valueParts.length > 0) env[key.trim()] = valueParts.join('=').trim();
+      if (key && valueParts.length > 0) {
+        env[key.trim()] = valueParts.join('=').trim();
+      }
     }
     return env;
   } catch (e) {
@@ -102,8 +106,12 @@ export function parseCommitMessage(
 }
 
 export function determineVersionIncrement(commits: readonly CommitInfoType[]): IncrementType {
-  if (commits.some((c) => c.breaking)) return 'major';
-  if (commits.some((c) => c.type === 'feat')) return 'minor';
+  if (commits.some((c) => c.breaking)) {
+    return 'major';
+  }
+  if (commits.some((c) => c.type === 'feat')) {
+    return 'minor';
+  }
   return 'patch';
 }
 
@@ -135,8 +143,11 @@ export function streamingExec(
     });
 
     child.on('close', (code) => {
-      if (code === 0) resolve({ stdout, stderr });
-      else reject(new Error(`Command failed with exit code ${code}: ${command}`));
+      if (code === 0) {
+        resolve({ stdout, stderr });
+      } else {
+        reject(new Error(`Command failed with exit code ${code}: ${command}`));
+      }
     });
 
     child.on('error', reject);

@@ -26,7 +26,9 @@ function awsConfigFor(branchType: BranchType): AwsConfigType {
 }
 
 function assertConfigured(branchType: BranchType): void {
-  if (branchType === 'dev') return;
+  if (branchType === 'dev') {
+    return;
+  }
   const { bucket, cfDistributionId } = awsConfigFor(branchType);
   const { appEndpoint } = readJsonFile(`./configs/${branchType}.json`);
   const missing = [

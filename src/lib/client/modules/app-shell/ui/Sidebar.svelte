@@ -11,7 +11,9 @@
   }
 
   function handleKeydown(event: KeyboardEvent, route: NavRouteType): void {
-    if (event.defaultPrevented || (event.key !== 'Enter' && event.key !== ' ')) return;
+    if (event.defaultPrevented || (event.key !== 'Enter' && event.key !== ' ')) {
+      return;
+    }
     event.preventDefault();
     navigate(route);
   }
