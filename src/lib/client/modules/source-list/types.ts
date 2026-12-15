@@ -17,6 +17,8 @@ export type SourceFiltersType = {
 
 export type SourceStatusType = SourceHealthType | 'scanning';
 
+export type SourcesTabType = 'sources' | 'devices';
+
 export type OptionType<Value extends string> = {
   id: Value;
   label: string;
@@ -33,8 +35,8 @@ export type SourceListPageProps = {
   onadd: (category: SourceCategoryType | null) => void;
   onimport: () => void;
   onopen: (sourceId: string) => void;
-  ondevices: () => void;
   onscans: () => void;
+  devices?: Snippet;
 };
 
 export type SourcesEmptyProps = {
