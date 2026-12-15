@@ -347,6 +347,7 @@ h1 {
 }
 
 .row-toggle {
+  position: relative;
   --toggle-switch-width: var(--size-toggle-width);
   --toggle-switch-height: var(--size-toggle-height);
   --toggle-ball-width: var(--size-toggle-knob);

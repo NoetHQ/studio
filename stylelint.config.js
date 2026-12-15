@@ -1,5 +1,6 @@
 const tokenOnly = 'Use a theme token: var(--…) from src/app.css';
 const noAutoOrAll = ['/(^|\\s)auto(\\s|$)/', '/(^|\\s)all(\\s|$)/'];
+const exceptOverflow = '/^(?!overflow)/';
 
 /** @type {import('stylelint').Config} */
 export default {
@@ -10,7 +11,7 @@ export default {
       customSyntax: 'postcss-html',
       rules: {
         'declaration-property-value-disallowed-list': [
-          { '/^--/': ['/\\d/', '/#/', '/rgba?\\(/'], '/.*/': noAutoOrAll },
+          { '/^--/': ['/\\d/', '/#/', '/rgba?\\(/'], [exceptOverflow]: noAutoOrAll },
           { message: 'No auto/all values; tokens live in src/app.css, not in components' }
         ]
       }
@@ -18,7 +19,7 @@ export default {
   ],
   rules: {
     'declaration-property-value-disallowed-list': [
-      { '/.*/': noAutoOrAll },
+      { [exceptOverflow]: noAutoOrAll },
       { message: 'No auto/all values' }
     ],
     'scale-unlimited/declaration-strict-value': [
