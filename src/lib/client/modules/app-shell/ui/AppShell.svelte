@@ -29,11 +29,7 @@
     position: relative;
     flex-grow: 1;
     min-width: 0;
-    margin: var(--space-sm) var(--space-sm) var(--space-sm) 0;
     overflow-y: auto;
-    box-sizing: border-box;
     background: var(--color-sheet);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-raised);
   }
 </style>
