@@ -17,21 +17,20 @@
 <style>
   .app-shell {
     display: flex;
-    min-height: 100dvh;
+    height: 100dvh;
   }
 
   .side {
     flex: 0 0 var(--size-sidebar);
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
+    overflow-y: auto;
   }
 
   .sheet {
+    position: relative;
     flex-grow: 1;
     min-width: 0;
     margin: var(--space-sm) var(--space-sm) var(--space-sm) 0;
-    min-height: calc(100dvh - 2 * var(--space-sm));
+    overflow-y: auto;
     box-sizing: border-box;
     background: var(--color-sheet);
     border-radius: var(--radius-lg);
