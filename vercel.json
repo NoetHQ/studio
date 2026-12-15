@@ -4,7 +4,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "PUBLIC_API_BASE_URL=https://api.noethq.com PUBLIC_USE_MOCKS=true pnpm build",
   "outputDirectory": "build",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!_app/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/_app/immutable/(.*)",
