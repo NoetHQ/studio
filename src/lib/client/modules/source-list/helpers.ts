@@ -16,7 +16,13 @@ import type {
   SourceSortType,
   SourceType
 } from '#generated';
-import type { CategoryInfoType, OptionType, SourceFiltersType, SourceStatusType } from './types';
+import type {
+  CategoryInfoType,
+  OptionType,
+  SourceFiltersType,
+  SourceStatusType,
+  SourcesTabType
+} from './types';
 
 export const PAGE_SIZE = 12;
 
@@ -106,4 +112,18 @@ export function filtersQuery(currentSearch: string, filters: SourceFiltersType):
 
 export function isFiltered(filters: SourceFiltersType): boolean {
   return filters.category !== null || filters.health !== 'all' || filters.search.trim() !== '';
+}
+
+export function readTab(params: Pick<URLSearchParams, 'get'>): SourcesTabType {
+  return params.get('tab') === 'devices' ? 'devices' : 'sources';
+}
+
+export function tabQuery(currentSearch: string, tab: SourcesTabType): string {
+  const params = new URLSearchParams(currentSearch);
+  if (tab === 'devices') {
+    params.set('tab', 'devices');
+  } else {
+    params.delete('tab');
+  }
+  return params.toString();
 }

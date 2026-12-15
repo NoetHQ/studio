@@ -99,6 +99,9 @@
   }
 
   th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     padding-top: var(--space-sm);
     padding-bottom: var(--space-sm);
     background: var(--color-ground);
@@ -109,6 +112,10 @@
 
   .end {
     text-align: right;
+  }
+
+  .address {
+    overflow-wrap: anywhere;
   }
 
   .address,

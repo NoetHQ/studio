@@ -59,11 +59,10 @@ src/routes/
 ├── +error.svelte
 ├── (auth)/sign-in/+page.svelte
 ├── (curator)/
-│   ├── sources/+page.svelte          # A1, A2; add drawer ?new=<category> (A4, A11–A14)
+│   ├── sources/+page.svelte          # A1, A2, A15 (?tab=devices); add drawer ?new=<category> (A4, A11–A14)
 │   ├── sources/[sourceId]/+page.svelte        # A5; edit drawer ?edit (A18)
 │   ├── sources/import/+page.svelte   # A16
 │   ├── sources/import/[importId]/+page.svelte # A3, A17
-│   ├── sources/devices/+page.svelte  # A15
 │   ├── scans/+page.svelte            # A6
 │   ├── scans/[scanId]/+page.svelte   # A7
 │   ├── scans/schedules/+page.svelte  # A10

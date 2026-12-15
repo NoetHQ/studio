@@ -10,6 +10,8 @@
 - `SourcesHeader` (shared A1 / A2), `SourceHealthSummary`, `SourceFilters`, `SourceTable`, `SourcesEmpty`
 - last scan via polymorph `RelativeTime`; errors via `Banner`
 - below 1100px: Category and Schedule columns hide
+- header, tabs, filters and pager fixed; only rows scroll (sticky column headings)
+- tabs switch in place: `?tab=devices` renders the `devices` snippet
 
 ## Outputs
 

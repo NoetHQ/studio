@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import type { SourceCategoryType } from '#generated';
+  import { ComingSoon } from '#modules/app-shell';
   import { SourceListPage } from '#modules/source-list';
 
   function openAddDrawer(category: SourceCategoryType | null): void {
@@ -16,6 +17,9 @@
   onadd={openAddDrawer}
   onimport={() => void goto(resolve('/(curator)/sources/import'))}
   onopen={(sourceId: string) => void goto(resolve('/(curator)/sources/[sourceId]', { sourceId }))}
-  ondevices={() => void goto(resolve('/(curator)/sources/devices'))}
   onscans={() => void goto(resolve('/(curator)/scans'))}
-/>
+>
+  {#snippet devices()}
+    <ComingSoon title="Collection devices" />
+  {/snippet}
+</SourceListPage>
