@@ -460,5 +460,224 @@ export function decodeSetSourceEnabledRequestType(rawInput: unknown): SetSourceE
 }
 
 
+/**
+ * @type { SourceAddedViaType }
+ * @description How the source was added
+ */
+export type SourceAddedViaType =
+  | 'manual'
+  | 'csv-import'
+;
+
+export function decodeSourceAddedViaType(rawInput: unknown): SourceAddedViaType | null {
+  switch (rawInput) {
+    case 'manual':
+    case 'csv-import':
+     return rawInput;
+  }
+  return null;
+}
+
+
+/**
+ * @type { SourceRankingWeightType }
+ */
+export type SourceRankingWeightType = {
+  /**
+   * @description Ranking multiplier, e.g. 1 for 1x
+   * @type { number }
+   * @memberof SourceRankingWeightType
+  */
+  multiplier: number;
+  /**
+   * @description Plain word for the multiplier, e.g. normal
+   * @type { string }
+   * @memberof SourceRankingWeightType
+  */
+  weightName: string;
+  /**
+   * @description Publisher the weight is set on
+   * @type { string }
+   * @memberof SourceRankingWeightType
+  */
+  publisherName: string;
+};
+
+export function decodeSourceRankingWeightType(rawInput: unknown): SourceRankingWeightType | null {
+  if (isJSON(rawInput)) {
+    const decodedMultiplier = decodeNumber(rawInput['multiplier']);
+    const decodedWeightName = decodeString(rawInput['weightName']);
+    const decodedPublisherName = decodeString(rawInput['publisherName']);
+
+    if (
+      decodedMultiplier === null ||
+      decodedWeightName === null ||
+      decodedPublisherName === null
+    ) {
+      return null;
+    }
+
+    return {
+      multiplier: decodedMultiplier,
+      weightName: decodedWeightName,
+      publisherName: decodedPublisherName
+    };
+  }
+  return null;
+}
+
+
+/**
+ * @type { SourceDetailType }
+ */
+export type SourceDetailType = {
+  /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  id: string;
+  /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  name: string;
+  /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  address: string;
+  /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  description: string | null;
+    /**
+   * @type { SourceCategoryType }
+   * @memberof SourceDetailType
+  */
+  category: SourceCategoryType;
+  /**
+   * @description Shown after the category, e.g. full feed in "RSS, full feed"
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  categorySubtype: string | null;
+    /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  sectionName: string | null;
+    /**
+   * @type { SourceHealthType }
+   * @memberof SourceDetailType
+  */
+  health: SourceHealthType;
+  /**
+   * @type { boolean }
+   * @memberof SourceDetailType
+  */
+  isScanning: boolean;
+  /**
+   * @type { boolean }
+   * @memberof SourceDetailType
+  */
+  enabled: boolean;
+  /**
+   * @type { SourceScheduleRefType }
+   * @memberof SourceDetailType
+  */
+  schedule: SourceScheduleRefType | null;
+    /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  lastScanAt: string | null;
+    /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  nextScanAt: string | null;
+    /**
+   * @type { SourceAddedViaType }
+   * @memberof SourceDetailType
+  */
+  addedVia: SourceAddedViaType;
+  /**
+   * @description Row in the imported CSV, when addedVia is csv-import
+   * @type { number }
+   * @memberof SourceDetailType
+  */
+  csvRowNumber: number | null;
+    /**
+   * @type { SourceRankingWeightType }
+   * @memberof SourceDetailType
+  */
+  rankingWeight: SourceRankingWeightType;
+  /**
+   * @type { string }
+   * @memberof SourceDetailType
+  */
+  addedAt: string;
+};
+
+export function decodeSourceDetailType(rawInput: unknown): SourceDetailType | null {
+  if (isJSON(rawInput)) {
+    const decodedId = decodeString(rawInput['id']);
+    const decodedName = decodeString(rawInput['name']);
+    const decodedAddress = decodeString(rawInput['address']);
+    const decodedDescription = decodeString(rawInput['description']);
+    const decodedCategory = decodeSourceCategoryType(rawInput['category']);
+    const decodedCategorySubtype = decodeString(rawInput['categorySubtype']);
+    const decodedSectionName = decodeString(rawInput['sectionName']);
+    const decodedHealth = decodeSourceHealthType(rawInput['health']);
+    const decodedIsScanning = decodeBoolean(rawInput['isScanning']);
+    const decodedEnabled = decodeBoolean(rawInput['enabled']);
+    const decodedSchedule = decodeSourceScheduleRefType(rawInput['schedule']);
+    const decodedLastScanAt = decodeString(rawInput['lastScanAt']);
+    const decodedNextScanAt = decodeString(rawInput['nextScanAt']);
+    const decodedAddedVia = decodeSourceAddedViaType(rawInput['addedVia']);
+    const decodedCsvRowNumber = decodeNumber(rawInput['csvRowNumber']);
+    const decodedRankingWeight = decodeSourceRankingWeightType(rawInput['rankingWeight']);
+    const decodedAddedAt = decodeString(rawInput['addedAt']);
+
+    if (
+      decodedId === null ||
+      decodedName === null ||
+      decodedAddress === null ||
+      decodedCategory === null ||
+      decodedHealth === null ||
+      decodedIsScanning === null ||
+      decodedEnabled === null ||
+      decodedAddedVia === null ||
+      decodedRankingWeight === null ||
+      decodedAddedAt === null
+    ) {
+      return null;
+    }
+
+    return {
+      id: decodedId,
+      name: decodedName,
+      address: decodedAddress,
+      description: decodedDescription,
+      category: decodedCategory,
+      categorySubtype: decodedCategorySubtype,
+      sectionName: decodedSectionName,
+      health: decodedHealth,
+      isScanning: decodedIsScanning,
+      enabled: decodedEnabled,
+      schedule: decodedSchedule,
+      lastScanAt: decodedLastScanAt,
+      nextScanAt: decodedNextScanAt,
+      addedVia: decodedAddedVia,
+      csvRowNumber: decodedCsvRowNumber,
+      rankingWeight: decodedRankingWeight,
+      addedAt: decodedAddedAt
+    };
+  }
+  return null;
+}
+
+
 
 
