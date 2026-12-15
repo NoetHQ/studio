@@ -27,7 +27,7 @@ studio/
 └── tsconfig.json
 ```
 
-Spec groups: Common, Source, Import, Device, Scan, Item, Registry, Story, Ranking, Rail, Edition, Page, Layout, Print, Theme, Agent.
+Spec groups: Common, Shell, Source, Import, Device, Scan, Item, Registry, Story, Ranking, Rail, Edition, Page, Layout, Print, Theme, Agent.
 
 ## Module folder
 

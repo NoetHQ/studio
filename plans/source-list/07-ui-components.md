@@ -8,8 +8,8 @@
 
 - `SourceListPage`: data via `afterNavigate`, filters → URL, banners, pager
 - `SourcesHeader` (shared A1 / A2), `SourceHealthSummary`, `SourceFilters`, `SourceTable`, `SourcesEmpty`
-- last scan via polymorph `RelativeTime`; errors via `Banner`
-- below 1100px: Category and Schedule columns hide
+- styles ported from the A1 wireframe CSS (sizes, type, colours); last scan as "12 min ago" / "1 h ago" / "4 days ago"; errors via `Banner`
+- table: CSS grid with A1's columns (`1.6fr 110px 120px 1.2fr 52px`), ARIA table roles; below 1100px Category and Schedule hide
 - header, tabs, filters and pager fixed; only rows scroll (sticky column headings)
 - tabs switch in place: `?tab=devices` renders the `devices` snippet
 
@@ -23,6 +23,5 @@
 
 ## Polymorph gaps (to discuss)
 
-- `Toggle`: no `ariaLabel` / hidden text; `.row-toggle .text` is visually hidden from the theme
-- `Toggle`: knob travel fixed at 19px; `--size-toggle-width` sized to it
-- `Pill`: no `aria-pressed` for the active category
+- `Toggle`: fixed 19px knob travel and no `ariaLabel`; A1's 32×18 switch is a native `button role="switch"`
+- `Pill`: text only, no pressed state; category chips are native buttons with `aria-pressed` and a muted count
