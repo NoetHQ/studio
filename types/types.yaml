@@ -9,3 +9,5 @@ groupedTypes:
     $ref: './types/Scan.yaml#/Scan'
   Source:
     $ref: './types/Source.yaml#/Source'
+  Shell:
+    $ref: './types/Shell.yaml#/Shell'

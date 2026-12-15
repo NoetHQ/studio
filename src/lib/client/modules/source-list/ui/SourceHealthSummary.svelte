@@ -12,15 +12,15 @@
     <span class="status-icon accent"><Icon svg={activity} /></span>
     Health
   </span>
-  <span class="bar" aria-hidden="true">
+  <span class="bar" role="img" aria-label="{counts.healthy} of {counts.all} healthy">
     {#each HEALTH_ORDER as health (health)}
       <span class="segment {health}" style:flex-grow={counts[health]}></span>
     {/each}
   </span>
   {#each HEALTH_ORDER as health (health)}
-    <span class="chip {health}">
+    <span class="pill {health}">
       <span class="status-icon"><Icon svg={STATUS_INFO[health].svg} /></span>
-      <strong>{counts[health]}</strong>
+      <span class="number">{counts[health]}</span>
       {health}
     </span>
   {/each}
@@ -33,14 +33,19 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-sm);
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
   }
 
   .label {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xs);
+    gap: var(--space-tight);
+    margin-right: var(--space-2xs);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-semibold);
     color: var(--color-ink);
-    font-weight: var(--weight-medium);
   }
 
   .accent {
@@ -48,24 +53,36 @@
   }
 
   .bar {
-    display: flex;
+    display: inline-flex;
     gap: var(--space-2xs);
     width: var(--size-health-bar);
     height: var(--size-bar);
-    margin-right: var(--space-sm);
+    margin-right: var(--space-xs);
+    overflow: hidden;
+    border-radius: var(--radius-bar);
+    background: var(--color-sheet);
   }
 
-  .segment {
-    border-radius: var(--radius-full);
+  .segment.failing,
+  .segment.degraded {
+    min-width: var(--size-bar-min);
   }
 
-  .chip {
+  .pill {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-2xs) var(--space-sm);
+    gap: var(--space-tight);
+    height: var(--size-pill);
+    padding: 0 var(--space-snug) 0 var(--space-tight);
     border-radius: var(--radius-full);
-    font-size: var(--text-sm);
+    font-size: var(--text-meta);
+    color: var(--color-text);
+  }
+
+  .number {
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    color: var(--tone);
   }
 
   .healthy {
@@ -92,9 +109,12 @@
     background: var(--tone);
   }
 
-  .chip {
+  .disabled.segment {
+    background: var(--color-quiet);
+  }
+
+  .pill {
     background: var(--tone-soft);
-    color: var(--tone);
     --icon-svg-color: var(--tone);
   }
 </style>

@@ -35,16 +35,17 @@
   .head {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-lg);
-    padding: var(--space-xl) var(--space-xl) var(--space-md);
+    gap: var(--space-comfy) var(--space-2xl);
+    padding: var(--space-header) var(--space-xl) var(--space-comfy);
   }
 
   .title {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-tight);
+    min-width: 0;
   }
 
   .lede {
@@ -54,6 +55,8 @@
 
   .actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-sm);
   }
 </style>

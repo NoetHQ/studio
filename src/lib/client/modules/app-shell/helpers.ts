@@ -15,16 +15,16 @@ export const NAV_SECTIONS: NavSectionType[] = [
   {
     label: 'Curator',
     items: [
-      { label: 'Sources', route: '/(curator)/sources', svg: sources },
-      { label: 'Scans', route: '/(curator)/scans', svg: scans },
-      { label: 'Items', route: '/(curator)/items', svg: items },
+      { label: 'Sources', route: '/(curator)/sources', svg: sources, count: 'sources' },
+      { label: 'Scans', route: '/(curator)/scans', svg: scans, count: 'failingScans' },
+      { label: 'Items', route: '/(curator)/items', svg: items, count: 'items' },
       { label: 'Registry', route: '/(curator)/registry', svg: registry }
     ]
   },
   {
     label: 'Composer',
     items: [
-      { label: 'Stories', route: '/(composer)/stories', svg: stories },
+      { label: 'Stories', route: '/(composer)/stories', svg: stories, count: 'stories' },
       { label: 'Ranking', route: '/(composer)/ranking', svg: ranking }
     ]
   },
@@ -45,4 +45,11 @@ export const NAV_SECTIONS: NavSectionType[] = [
 
 export function isActive(currentPath: string, path: string): boolean {
   return currentPath === path || currentPath.startsWith(`${path}/`);
+}
+
+export function formatCount(count: number): string {
+  if (count < 1000) {
+    return String(count);
+  }
+  return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k`;
 }

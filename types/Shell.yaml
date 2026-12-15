@@ -1,0 +1,47 @@
+Shell:
+  NavEditionType:
+    type: object
+    required:
+      - id
+      - number
+      - approvedPages
+      - totalPages
+    properties:
+      id:
+        type: string
+      number:
+        type: integer
+      approvedPages:
+        type: integer
+      totalPages:
+        type: integer
+
+  NavUserType:
+    type: object
+    required:
+      - name
+    properties:
+      name:
+        type: string
+
+  NavSummaryType:
+    type: object
+    required:
+      - sources
+      - failingScans
+      - items
+      - stories
+      - user
+    properties:
+      sources:
+        type: integer
+      failingScans:
+        type: integer
+      items:
+        type: integer
+      stories:
+        type: integer
+      edition:
+        $ref: './types/Shell.yaml#/Shell/NavEditionType'
+      user:
+        $ref: './types/Shell.yaml#/Shell/NavUserType'

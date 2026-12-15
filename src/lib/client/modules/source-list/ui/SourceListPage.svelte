@@ -59,22 +59,23 @@
       {/snippet}
     </SourcesHeader>
 
-    <nav class="tabs" aria-label="Sources sections">
-      {#if tab === 'sources'}
-        <span class="tab-current" aria-current="page">
-          Sources
-          {#if counts}<span class="count">{counts.all}</span>{/if}
-        </span>
-        <Button text="Collection devices" classes="tab" onclick={() => showTab('devices')} />
-      {:else}
-        <Button
-          text={counts ? `Sources ${counts.all}` : 'Sources'}
-          classes="tab"
-          onclick={() => showTab('sources')}
-        />
-        <span class="tab-current" aria-current="page">Collection devices</span>
-      {/if}
-    </nav>
+    <div class="tabs">
+      <nav aria-label="Sources sections">
+        {#if tab === 'sources'}
+          <span class="tab-current" aria-current="page">
+            Sources
+            {#if counts}<span class="count">{counts.all}</span>{/if}
+          </span>
+          <Button text="Collection devices" classes="tab" onclick={() => showTab('devices')} />
+        {:else}
+          <Button classes="tab" onclick={() => showTab('sources')}>
+            Sources
+            {#if counts}<span class="count">{counts.all}</span>{/if}
+          </Button>
+          <span class="tab-current" aria-current="page">Collection devices</span>
+        {/if}
+      </nav>
+    </div>
 
     {#if tab === 'devices'}
       <div class="body">
@@ -125,13 +126,13 @@
           <div class="pager-actions">
             <Button
               text="Previous"
-              classes="button-secondary"
+              classes="button-small"
               disabled={sourcesStore.pageIndex === 0 || sourcesStore.showLoader}
               onclick={() => void fetchSources(filters, sourcesStore.pageIndex - 1)}
             />
             <Button
               text="Next"
-              classes="button-secondary"
+              classes="button-small"
               disabled={!sourcesStore.hasMore || sourcesStore.showLoader}
               onclick={() => void fetchSources(filters, sourcesStore.pageIndex + 1)}
             />
@@ -150,40 +151,56 @@
     min-width: 0;
   }
 
+  .tabs {
+    height: var(--size-tabs);
+    margin-bottom: var(--space-comfy);
+    padding: 0 var(--space-xl);
+    border-bottom: var(--border-rule-soft);
+  }
+
+  .tabs nav {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-xl);
+    height: 100%;
+  }
+
+  .tab-current {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-tight);
+    box-shadow: var(--shadow-tab);
+    color: var(--color-ink);
+    font-size: var(--text-control);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .count {
+    margin-left: var(--space-tight);
+    color: var(--color-faint);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab-current .count {
+    margin-left: 0;
+  }
+
   .body {
     flex-grow: 1;
     min-height: 0;
     overflow-y: auto;
   }
 
-  .tabs {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: 0 var(--space-xl);
-    border-bottom: var(--border-rule);
-  }
-
-  .tab-current {
-    padding: var(--space-sm) 0 var(--space-md);
-    box-shadow: var(--shadow-tab);
-    color: var(--color-ink);
-    font-weight: var(--weight-medium);
-  }
-
-  .count {
-    margin-left: var(--space-xs);
-    color: var(--color-faint);
-    font-weight: var(--weight-regular);
-  }
-
   .pager {
     display: flex;
-    border-top: var(--border-rule);
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-md) var(--space-xl);
+    padding: var(--space-comfy) var(--space-xl);
+    border-top: var(--border-rule-soft);
     color: var(--color-muted);
+    font-size: var(--text-ui);
   }
 
   .pager-actions {

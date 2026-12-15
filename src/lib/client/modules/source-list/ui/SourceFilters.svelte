@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { Input, Pill, Select } from 'polymorph-ui-components';
+  import { Input, Select } from 'polymorph-ui-components';
   import { CATEGORIES, HEALTH_OPTIONS, SORT_OPTIONS, pick } from '../helpers';
   import type { SourceFiltersProps } from '../types';
 
@@ -16,29 +16,29 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => onchange({ search: value }), 250);
   }
-
-  function chipText(label: string, count: number | undefined): string {
-    return count === undefined ? label : `${label} ${count}`;
-  }
-
-  function chipClasses(active: boolean): string {
-    return active ? 'chip chip-active' : 'chip';
-  }
 </script>
 
 <div class="filters">
   <div class="chips" role="group" aria-label="Category">
-    <Pill
-      text={chipText('All', counts?.all)}
-      classes={chipClasses(filters.category === null)}
+    <button
+      type="button"
+      class="chip"
+      aria-pressed={filters.category === null}
       onclick={() => onchange({ category: null })}
-    />
+    >
+      All
+      {#if counts}<span class="count">{counts.all}</span>{/if}
+    </button>
     {#each CATEGORIES as category (category.id)}
-      <Pill
-        text={chipText(category.label, counts?.[category.id])}
-        classes={chipClasses(filters.category === category.id)}
+      <button
+        type="button"
+        class="chip"
+        aria-pressed={filters.category === category.id}
         onclick={() => onchange({ category: category.id })}
-      />
+      >
+        {category.label}
+        {#if counts}<span class="count">{counts[category.id]}</span>{/if}
+      </button>
     {/each}
   </div>
 
@@ -73,16 +73,55 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
-    padding: var(--space-lg) var(--space-xl);
-    border-bottom: var(--border-rule);
+    gap: var(--space-snug) var(--space-lg);
+    padding: 0 var(--space-xl) var(--space-lg);
   }
 
-  .chips,
-  .controls {
+  .chips {
     display: flex;
     flex-wrap: wrap;
+    gap: var(--space-tight);
+  }
+
+  .controls {
+    display: flex;
     align-items: center;
     gap: var(--space-sm);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-tight);
+    height: var(--size-chip);
+    padding: 0 var(--space-row);
+    border: var(--border-rule);
+    border-radius: var(--radius-full);
+    background: var(--color-sheet);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    background: var(--color-ground);
+  }
+
+  .chip[aria-pressed='true'] {
+    border: var(--border-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
+  }
+
+  .count {
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-faint);
+  }
+
+  .chip[aria-pressed='true'] .count {
+    color: var(--color-accent);
   }
 </style>

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import type { SourceType } from '#generated';
+import '../src/app.css';
 import SourceTable from '../src/lib/client/modules/source-list/ui/SourceTable.svelte';
 
 const minutesAgo = (minutes: number): string =>
@@ -50,7 +51,7 @@ describe('SourceTable', () => {
   it('shows health and last scan per source', async () => {
     const screen = await render(SourceTable, props());
 
-    await expect.element(screen.getByText('12 min. ago')).toBeInTheDocument();
+    await expect.element(screen.getByText('12 min ago')).toBeInTheDocument();
     await expect.element(screen.getByText('3 days ago')).toBeInTheDocument();
     await expect.element(screen.getByText('On arrival')).toBeInTheDocument();
   });
@@ -60,10 +61,8 @@ describe('SourceTable', () => {
     const ontoggle = vi.fn();
     const screen = await render(SourceTable, props({ onopen, ontoggle }));
 
-    await screen.getByRole('button', { name: 'Entrackr' }).click();
-    (
-      screen.getByRole('checkbox', { name: 'Enable Entrackr' }).element() as HTMLInputElement
-    ).click();
+    await screen.getByRole('button', { name: /^Entrackr/ }).click();
+    await screen.getByRole('switch', { name: 'Enable Entrackr' }).click();
 
     expect(onopen).toHaveBeenCalledWith('entrackr');
     expect(ontoggle).toHaveBeenCalledWith('entrackr', false);

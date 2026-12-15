@@ -106,6 +106,10 @@ function seedToSource([
 
 let sources: SourceType[] = SEEDS.map(seedToSource);
 
+export function mockSourceTotals(): { all: number; failing: number } {
+  return { all: sources.length, failing: sources.filter((s) => s.health === 'failing').length };
+}
+
 export function resetMockSources(): void {
   sources = SEEDS.map(seedToSource);
   lastHealth.clear();
