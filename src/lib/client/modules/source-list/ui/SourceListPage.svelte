@@ -2,7 +2,7 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import { Banner, Button } from 'polymorph-ui-components';
+  import { Banner, Button, Tabs, type TabItem } from 'polymorph-ui-components';
   import { PAGE_SIZE, filtersQuery, isFiltered, readFilters, readTab, tabQuery } from '../helpers';
   import { fetchSources, refetchSources, toggleSource } from '../remote';
   import { setToggleError, sourcesStore } from '../store.svelte';
@@ -15,8 +15,13 @@
 
   let { onadd, onimport, onopen, onscans, devices }: SourceListPageProps = $props();
 
+  const TABS: TabItem[] = [
+    { key: 'sources', label: 'Sources' },
+    { key: 'devices', label: 'Collection devices' }
+  ];
+
   let filters = $derived(readFilters(page.url.searchParams));
-  let tab = $derived(readTab(page.url.searchParams));
+  let activeTab = $derived(readTab(page.url.searchParams));
   let counts = $derived(sourcesStore.counts);
   let firstShown = $derived(sourcesStore.pageIndex * PAGE_SIZE + 1);
   let lastShown = $derived(sourcesStore.pageIndex * PAGE_SIZE + sourcesStore.data.length);
@@ -60,24 +65,22 @@
     </SourcesHeader>
 
     <div class="tabs">
-      <nav aria-label="Sources sections">
-        {#if tab === 'sources'}
-          <span class="tab-current" aria-current="page">
-            Sources
-            {#if counts}<span class="count">{counts.all}</span>{/if}
+      <Tabs
+        items={TABS}
+        activeKey={activeTab}
+        classes="page-tabs"
+        onkeychange={(key: string) => showTab(key === 'devices' ? 'devices' : 'sources')}
+      >
+        {#snippet tab({ label, index })}
+          <span class="tab">
+            {label}
+            {#if index === 0 && counts}<span class="count">{counts.all}</span>{/if}
           </span>
-          <Button text="Collection devices" classes="tab" onclick={() => showTab('devices')} />
-        {:else}
-          <Button classes="tab" onclick={() => showTab('sources')}>
-            Sources
-            {#if counts}<span class="count">{counts.all}</span>{/if}
-          </Button>
-          <span class="tab-current" aria-current="page">Collection devices</span>
-        {/if}
-      </nav>
+        {/snippet}
+      </Tabs>
     </div>
 
-    {#if tab === 'devices'}
+    {#if activeTab === 'devices'}
       <div class="body">
         {#if devices}{@render devices()}{/if}
       </div>
@@ -152,39 +155,20 @@
   }
 
   .tabs {
-    height: var(--size-tabs);
     margin-bottom: var(--space-comfy);
-    padding: 0 var(--space-xl);
-    border-bottom: var(--border-rule-soft);
   }
 
-  .tabs nav {
-    display: flex;
-    align-items: stretch;
-    gap: var(--space-xl);
-    height: 100%;
-  }
-
-  .tab-current {
+  .tab {
     display: inline-flex;
     align-items: center;
     gap: var(--space-tight);
-    box-shadow: var(--shadow-tab);
-    color: var(--color-ink);
-    font-size: var(--text-control);
-    font-weight: var(--weight-semibold);
-    white-space: nowrap;
+    height: var(--size-tabs);
   }
 
   .count {
-    margin-left: var(--space-tight);
     color: var(--color-faint);
     font-weight: var(--weight-regular);
     font-variant-numeric: tabular-nums;
-  }
-
-  .tab-current .count {
-    margin-left: 0;
   }
 
   .body {
