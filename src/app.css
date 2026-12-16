@@ -70,6 +70,7 @@
   --tracking-wide: 0.06em;
 
   --space-2xs: 2px;
+  --space-field: 3px;
   --space-xs: 4px;
   --space-tight: 6px;
   --space-sm: 8px;
@@ -78,6 +79,8 @@
   --space-md: 12px;
   --space-comfy: 14px;
   --space-lg: 16px;
+  --space-gutter: 20px;
+  --space-aside: 22px;
   --space-xl: 24px;
   --space-header: 26px;
   --space-2xl: 32px;
@@ -117,6 +120,8 @@
   --size-col-schedule: 120px;
   --size-col-enabled: 52px;
   --size-empty: 640px;
+  --size-aside: 400px;
+  --size-panel-head: 48px;
   --size-hairline: 1px;
   --size-brand-mark: 7px;
   --size-brand-height: 18px;
@@ -310,7 +315,8 @@ h1 {
 
 .button-primary,
 .button-secondary,
-.button-small {
+.button-small,
+.button-danger {
   --button-font-family: var(--font-body);
   --button-font-size: var(--text-ui);
   --button-font-weight: var(--weight-medium);
@@ -345,6 +351,19 @@ h1 {
 .button-small {
   --button-height: var(--size-button-small);
   --button-padding: 0 var(--space-snug);
+}
+
+.button-ghost {
+  --button-color: transparent;
+  --button-hover-color: var(--color-ground);
+  --button-border: var(--border-none);
+}
+
+.button-danger {
+  --button-color: var(--color-sheet);
+  --button-hover-color: var(--color-failing-soft);
+  --button-text-color: var(--color-failing);
+  --button-border: var(--border-rule);
 }
 
 .icon-button,
@@ -461,6 +480,13 @@ h1 {
   --button-text-color: var(--color-ink);
   --button-hover-text-color: var(--color-accent);
   --button-text-decoration: none;
+}
+
+.link-eyebrow {
+  --button-font-size: var(--text-meta);
+  --button-font-weight: var(--weight-semibold);
+  --button-text-color: var(--color-accent);
+  --button-hover-text-color: var(--color-accent);
 }
 
 .link-accent {

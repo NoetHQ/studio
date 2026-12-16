@@ -152,3 +152,81 @@ Source:
     properties:
       enabled:
         type: boolean
+
+  SourceAddedViaType:
+    type: string
+    description: 'How the source was added'
+    enum:
+      - manual
+      - csv-import
+
+  SourceRankingWeightType:
+    type: object
+    required:
+      - multiplier
+      - weightName
+      - publisherName
+    properties:
+      multiplier:
+        type: number
+        description: 'Ranking multiplier, e.g. 1 for 1x'
+      weightName:
+        type: string
+        description: 'Plain word for the multiplier, e.g. normal'
+      publisherName:
+        type: string
+        description: 'Publisher the weight is set on'
+
+  SourceDetailType:
+    type: object
+    required:
+      - id
+      - name
+      - address
+      - category
+      - health
+      - isScanning
+      - enabled
+      - addedVia
+      - rankingWeight
+      - addedAt
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      address:
+        type: string
+      description:
+        type: string
+      category:
+        $ref: './types/Common.yaml#/Common/SourceCategoryType'
+      categorySubtype:
+        type: string
+        description: 'Shown after the category, e.g. full feed in "RSS, full feed"'
+      sectionName:
+        type: string
+      health:
+        $ref: './types/Source.yaml#/Source/SourceHealthType'
+      isScanning:
+        type: boolean
+      enabled:
+        type: boolean
+      schedule:
+        $ref: './types/Source.yaml#/Source/SourceScheduleRefType'
+      lastScanAt:
+        type: string
+        format: date-time
+      nextScanAt:
+        type: string
+        format: date-time
+      addedVia:
+        $ref: './types/Source.yaml#/Source/SourceAddedViaType'
+      csvRowNumber:
+        type: integer
+        description: 'Row in the imported CSV, when addedVia is csv-import'
+      rankingWeight:
+        $ref: './types/Source.yaml#/Source/SourceRankingWeightType'
+      addedAt:
+        type: string
+        format: date-time

@@ -1,7 +1,9 @@
 import { delay, http, HttpResponse } from 'msw';
 import type {
+  ApiErrorType,
   SourceCategoryType,
   SourceCountsType,
+  SourceDetailType,
   SourceHealthType,
   SourceListResponseType,
   SourceType
@@ -147,6 +149,55 @@ function compareSources(sort: string): (a: SourceType, b: SourceType) => number 
   return (a, b) => (b.lastScanAt ?? '').localeCompare(a.lastScanAt ?? '');
 }
 
+const DESCRIPTIONS: Record<string, string> = {
+  entrackr: 'Fast Indian startup news on funding rounds, filings and company financials.',
+  noahpinion: 'Economics and technology essays by Noah Smith.',
+  'nytimes-com': 'International and business news from The New York Times.',
+  inc42: 'Indian startup and tech ecosystem coverage.'
+};
+
+const SECTIONS: Record<SourceCategoryType, string> = {
+  rss: 'Startups and Tech',
+  website: 'Business',
+  x: 'Voices',
+  youtube: 'Explainers',
+  newsletter: 'Analysis',
+  podcast: 'Interviews'
+};
+
+const SCHEDULE_MINUTES: Record<string, number> = {
+  Hourly: 60,
+  '3 times a day': 480,
+  Daily: 1440,
+  Weekly: 10080
+};
+
+function toDetail(source: SourceType, index: number): SourceDetailType {
+  const every = SCHEDULE_MINUTES[source.schedule?.name ?? ''];
+  const nextScanAt =
+    every && source.enabled && source.lastScanAt
+      ? new Date(
+          Math.max(Date.parse(source.lastScanAt) + every * 60_000, Date.now() + 60_000)
+        ).toISOString()
+      : null;
+  return {
+    ...source,
+    description: DESCRIPTIONS[source.id] ?? null,
+    categorySubtype: source.category === 'rss' ? 'full feed' : null,
+    sectionName: SECTIONS[source.category],
+    nextScanAt,
+    addedVia: index % 3 === 2 ? 'manual' : 'csv-import',
+    csvRowNumber: index % 3 === 2 ? null : index + 2,
+    rankingWeight: { multiplier: 1, weightName: 'normal', publisherName: source.name },
+    addedAt: new Date(Date.now() - (index + 3) * 86_400_000).toISOString()
+  };
+}
+
+function notFound(): Response {
+  const body: ApiErrorType = { code: 'not_found', message: 'Source not found', details: null };
+  return HttpResponse.json(body, { status: 404 });
+}
+
 export const sourceHandlers = (apiBase: string) => [
   http.get(new URL('/sources', apiBase).href, async ({ request }) => {
     await delay(200);
@@ -209,5 +260,24 @@ export const sourceHandlers = (apiBase: string) => [
       sources = sources.map((s) => (s.id === source.id ? updated : s));
       return HttpResponse.json(updated);
     }
-  )
+  ),
+
+  http.get<{ id: string }>(`${new URL('/sources', apiBase).href}/:id`, async ({ params }) => {
+    await delay(200);
+    const index = sources.findIndex((s) => s.id === params.id);
+    if (index === -1) {
+      return notFound();
+    }
+    return HttpResponse.json(toDetail(sources[index], index));
+  }),
+
+  http.delete<{ id: string }>(`${new URL('/sources', apiBase).href}/:id`, async ({ params }) => {
+    await delay(200);
+    const source = sources.find((s) => s.id === params.id);
+    if (!source) {
+      return notFound();
+    }
+    sources = sources.filter((s) => s.id !== source.id);
+    return HttpResponse.json(source);
+  })
 ];
