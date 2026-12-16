@@ -2,14 +2,15 @@
 
 ## Objective
 
-- polymorph components, themed via `app.css` classes and tokens
+- polymorph components wherever one fits, themed via `app.css` classes and tokens
 
 ## Tasks
 
 - `SourceListPage`: data via `afterNavigate`, filters → URL, banners, pager
 - `SourcesHeader` (shared A1 / A2), `SourceHealthSummary`, `SourceFilters`, `SourceTable`, `SourcesEmpty`
 - styles ported from the A1 wireframe CSS (sizes, type, colours); last scan as "12 min ago" / "1 h ago" / "4 days ago"; errors via `Banner`
-- table: CSS grid with A1's columns (`1.6fr 110px 120px 1.2fr 52px`), ARIA table roles; below 1100px Category and Schedule hide
+- `Table` (`.sources-table`, sticky header, `cell` snippet) with A1's fixed columns (110px, 120px, 52px); below 1100px Category and Schedule hide
+- `Tabs` (`.page-tabs`) with a `tab` snippet for the count; `Choicebox` radios (`.chip`) for categories; `Toggle` (`.toggle-switch`) per row; `Avatar` in the sidebar
 - header, tabs, filters and pager fixed; only rows scroll (sticky column headings)
 - tabs switch in place: `?tab=devices` renders the `devices` snippet
 
@@ -23,5 +24,6 @@
 
 ## Polymorph gaps (to discuss)
 
-- `Toggle`: fixed 19px knob travel and no `ariaLabel`; A1's 32×18 switch is a native `button role="switch"`
-- `Pill`: text only, no pressed state; category chips are native buttons with `aria-pressed` and a muted count
+- `Toggle`: knob travel fixed at 19px (A1 needs 14px, overridden in `.toggle-switch`); no `ariaLabel`, so the name is the `text` at font-size 0
+- `Table`: no header padding / height or per-column width variables; set on `.sources-table th` in `app.css`; `sortable` defaults to true
+- `Choicebox`: hover styles beat `selected`, so a hovered selected chip shows the hover colours

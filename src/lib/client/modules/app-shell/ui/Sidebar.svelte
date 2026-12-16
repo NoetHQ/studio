@@ -2,7 +2,7 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import { Button, Icon, ListItem } from 'polymorph-ui-components';
+  import { Avatar, Button, Icon, ListItem } from 'polymorph-ui-components';
   import panelLeft from '#assets/icons/panel-left.svg?raw';
   import { NAV_SECTIONS, formatCount, isActive } from '../helpers';
   import { shellStore, toggleCollapsed } from '../store.svelte';
@@ -112,9 +112,12 @@
 
   {#if summary}
     <div class="user">
-      <span class="avatar" aria-label="Signed in as {summary.user.name}">
-        {summary.user.name.charAt(0)}
-      </span>
+      <Avatar
+        alt="Signed in as {summary.user.name}"
+        name={summary.user.name}
+        size="small"
+        classes="user-avatar"
+      />
       {#if !isCollapsed}
         <span class="user-name">{summary.user.name}</span>
       {/if}
@@ -226,20 +229,6 @@
 
   .collapsed .user {
     padding: 0;
-  }
-
-  .avatar {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: var(--size-avatar);
-    height: var(--size-avatar);
-    border-radius: var(--radius-full);
-    background: var(--color-avatar);
-    color: var(--color-text);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
   }
 
   .user-name {

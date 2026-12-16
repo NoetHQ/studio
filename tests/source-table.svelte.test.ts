@@ -62,7 +62,9 @@ describe('SourceTable', () => {
     const screen = await render(SourceTable, props({ onopen, ontoggle }));
 
     await screen.getByRole('button', { name: /^Entrackr/ }).click();
-    await screen.getByRole('switch', { name: 'Enable Entrackr' }).click();
+    (
+      screen.getByRole('checkbox', { name: 'Enable Entrackr' }).element() as HTMLInputElement
+    ).click();
 
     expect(onopen).toHaveBeenCalledWith('entrackr');
     expect(ontoggle).toHaveBeenCalledWith('entrackr', false);

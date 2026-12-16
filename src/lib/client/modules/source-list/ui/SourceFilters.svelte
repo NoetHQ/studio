@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { Input, Select } from 'polymorph-ui-components';
+  import { Choicebox, Input, Select } from 'polymorph-ui-components';
   import { CATEGORIES, HEALTH_OPTIONS, SORT_OPTIONS, pick } from '../helpers';
   import type { SourceFiltersProps } from '../types';
 
   let { filters, counts, onchange }: SourceFiltersProps = $props();
+
+  const CHIPS = [{ id: null, label: 'All' }, ...CATEGORIES];
 
   let search = $derived(filters.search);
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
@@ -19,26 +21,21 @@
 </script>
 
 <div class="filters">
-  <div class="chips" role="group" aria-label="Category">
-    <button
-      type="button"
-      class="chip"
-      aria-pressed={filters.category === null}
-      onclick={() => onchange({ category: null })}
-    >
-      All
-      {#if counts}<span class="count">{counts.all}</span>{/if}
-    </button>
-    {#each CATEGORIES as category (category.id)}
-      <button
-        type="button"
-        class="chip"
-        aria-pressed={filters.category === category.id}
-        onclick={() => onchange({ category: category.id })}
+  <div class="chips" role="radiogroup" aria-label="Category">
+    {#each CHIPS as chip (chip.id ?? 'all')}
+      {@const selected = filters.category === chip.id}
+      <Choicebox
+        mode="radio"
+        showIndicator={false}
+        {selected}
+        classes="chip"
+        onclick={() => onchange({ category: chip.id })}
       >
-        {category.label}
-        {#if counts}<span class="count">{counts[category.id]}</span>{/if}
-      </button>
+        <span class="chip-text" class:selected>
+          {chip.label}
+          {#if counts}<span class="count">{counts[chip.id ?? 'all']}</span>{/if}
+        </span>
+      </Choicebox>
     {/each}
   </div>
 
@@ -89,28 +86,17 @@
     gap: var(--space-sm);
   }
 
-  .chip {
+  .chip-text {
     display: inline-flex;
     align-items: center;
     gap: var(--space-tight);
-    height: var(--size-chip);
-    padding: 0 var(--space-row);
-    border: var(--border-rule);
-    border-radius: var(--radius-full);
-    background: var(--color-sheet);
+    height: var(--size-chip-inner);
     color: var(--color-text);
-    font-family: var(--font-body);
     font-size: var(--text-meta);
-    cursor: pointer;
+    white-space: nowrap;
   }
 
-  .chip:hover {
-    background: var(--color-ground);
-  }
-
-  .chip[aria-pressed='true'] {
-    border: var(--border-accent);
-    background: var(--color-accent-soft);
+  .chip-text.selected {
     color: var(--color-accent);
     font-weight: var(--weight-semibold);
   }
@@ -121,7 +107,7 @@
     color: var(--color-faint);
   }
 
-  .chip[aria-pressed='true'] .count {
+  .selected .count {
     color: var(--color-accent);
   }
 </style>
